@@ -1,0 +1,25 @@
+{
+  "name": "pinterest-open-api",
+  "version": "1.1.0",
+  "description": "Lightweight open-source Pinterest REST API for searching images, GIFs, stickers, memes, pin details, and related recommendations.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "pinterest",
+    "api",
+    "gifs",
+    "stickers",
+    "memes",
+    "search",
+    "recommendations"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

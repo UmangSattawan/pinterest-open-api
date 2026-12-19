@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>PinOpen — Live Pinterest Explorer & Open API</title>
+    <meta
+      name="description"
+      content="Explore Pinterest images, memes, GIFs, stickers, videos, and design inspiration powered by the open-source Pinterest REST API."
+    />
+    <meta name="theme-color" content="#FFFFFF" id="theme-meta" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+    <link rel="stylesheet" href="/testing/styles.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <button
+          type="button"
+          class="brand"
+          id="brand-btn"
+          aria-label="Go to For You home feed"
+        >
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path
+                d="M12.02 2C6.5 2 3.5 5.69 3.5 9.69c0 1.86.99 4.18 2.57 4.92.24.11.37.06.42-.16.05-.17.25-.99.34-1.37.03-.12.02-.23-.09-.35-.52-.62-.94-1.76-.94-2.82 0-2.73 2.07-5.37 5.59-5.37 3.04 0 5.17 2.07 5.17 5.03 0 3.35-1.69 5.67-3.89 5.67-1.21 0-2.12-1-1.83-2.23.35-1.47 1.02-3.05 1.02-4.11 0-.95-.51-1.74-1.56-1.74-1.24 0-2.23 1.28-2.23 2.99 0 1.09.37 1.83.37 1.83l-1.48 6.27c-.26 1.09-.16 2.62-.05 3.63.02.18.24.22.34.09.18-.23 1.71-2.46 2.2-4.29l.77-2.99c.41.78 1.59 1.44 2.86 1.44 3.76 0 6.48-3.46 6.48-7.75C20.5 5.45 16.92 2 12.02 2Z"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">PinOpen</span>
+        </button>
+
+        <div class="search-wrap" role="search">
+          <form id="search-form" class="search-form" autocomplete="off">
+            <span class="search-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </span>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search memes, GIFs, stickers, design…"
+              aria-label="Search Pinterest pins"
+              aria-expanded="false"
+              aria-controls="suggest-list"
+            />
+            <button
+              type="button"
+              id="search-clear"
+              class="search-clear hidden"
+              aria-label="Clear search"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </form>
+
+          <ul
+            id="suggest-list"
+            class="suggest-list hidden"
+            role="listbox"
+            aria-label="Search suggestions"
+          ></ul>
+        </div>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="docs-btn"
+            aria-label="Open API documentation"
+            title="API Endpoints"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-btn"
+            aria-label="Toggle dark mode"
+            title="Toggle theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="chips-bar" aria-label="Categories">
+        <div class="chips-scroll" id="chips-container"></div>
+      </nav>
+    </header>
+
+    <main class="main" id="main">
+      <div class="section-bar">
+        <div class="section-heading">
+          <h1 id="feed-title" class="feed-title">For You</h1>
+          <span id="feed-meta" class="feed-meta"></span>
+        </div>
+
+        <div
+          id="mode-switch"
+          class="mode-switch hidden"
+          role="group"
+          aria-label="Filter media type"
+        >
+          <button type="button" class="mode-pill active" data-mode="all">
+            All
+          </button>
+          <button type="button" class="mode-pill" data-mode="gifs">GIFs</button>
+          <button type="button" class="mode-pill" data-mode="videos">
+            Videos
+          </button>
+          <button type="button" class="mode-pill" data-mode="stickers">
+            Stickers
+          </button>
+        </div>
+      </div>
+
+      <div id="error-banner" class="error-banner hidden" role="alert">
+        <span id="error-text">Something went wrong.</span>
+        <button type="button" id="retry-btn" class="btn-secondary">Retry</button>
+      </div>
+
+      <section
+        id="masonry-grid"
+        class="masonry-grid"
+        aria-label="Pinterest feed"
+      ></section>
+
+      <div id="skeleton-grid" class="masonry-grid hidden" aria-hidden="true"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <h2>No pins found</h2>
+        <p>Try a broader keyword or switch back to the main feed.</p>
+        <button type="button" id="reset-btn" class="btn-primary">
+          Back to For You
+        </button>
+      </div>
+
+      <div id="scroll-sentinel" class="scroll-sentinel">
+        <button
+          type="button"
+          id="load-more-btn"
+          class="btn-secondary hidden"
+        >
+          Load more pins
+        </button>
+        <div id="more-spinner" class="spinner hidden" aria-label="Loading more"></div>
+      </div>
+    </main>
+
+    <!-- Mobile bottom navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="nav-item active" data-nav="all">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="memes">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
+        </svg>
+        <span>Memes</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="gifs">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M7 15v-4h2m2 0v4m4-4h-2v4m0-2h2" />
+        </svg>
+        <span>GIFs</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="videos">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="6 4 20 12 6 20 6 4" />
+        </svg>
+        <span>Videos</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="search">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span>Search</span>
+      </button>
+    </nav>
+
+    <!-- Pin Detail Modal -->
+    <div
+      id="pin-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-sheet" id="modal-sheet">
+        <div class="modal-topbar">
+          <div class="modal-nav-left">
+            <button
+              type="button"
+              id="modal-back"
+              class="icon-btn hidden"
+              aria-label="Previous pin"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <span id="modal-type-badge" class="badge-pill">Image</span>
+          </div>
+
+          <button
+            type="button"
+            id="modal-close"
+            class="icon-btn"
+            aria-label="Close pin preview"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-scroll" id="modal-scroll">
+          <div class="modal-card">
+            <div class="modal-media" id="modal-media"></div>
+
+            <div class="modal-info">
+              <div class="modal-actions">
+                <button type="button" id="modal-copy" class="btn-primary">
+                  Copy URL
+                </button>
+                <a
+                  id="modal-download"
+                  class="btn-secondary"
+                  href="#"
+                  download
+                >
+                  Download
+                </a>
+                <a
+                  id="modal-source"
+                  class="icon-btn border-btn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open on Pinterest"
+                  title="Open on Pinterest"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </a>
+              </div>
+
+              <h2 id="modal-title" class="modal-title"></h2>
+              <p id="modal-desc" class="modal-desc"></p>
+
+              <div class="modal-meta-row" id="modal-meta-row"></div>
+              <div class="modal-creator" id="modal-creator"></div>
+              <div class="modal-tags" id="modal-tags"></div>
+            </div>
+          </div>
+
+          <section class="related-section" aria-label="More like this">
+            <h3 class="related-heading">More like this</h3>
+            <div id="related-grid" class="masonry-grid related-grid"></div>
+            <div id="related-status" class="related-status hidden"></div>
+            <div class="scroll-sentinel">
+              <button
+                type="button"
+                id="related-more-btn"
+                class="btn-secondary hidden"
+              >
+                Load more recommendations
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Docs Modal -->
+    <div
+      id="docs-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="docs-title"
+    >
+      <div class="docs-sheet">
+        <div class="modal-topbar">
+          <h2 id="docs-title" class="docs-title">Open API Endpoints</h2>
+          <button
+            type="button"
+            id="docs-close"
+            class="icon-btn"
+            aria-label="Close API documentation"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="docs-body" id="docs-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="/testing/app.js" defer></script>
+  </body>
+</html>

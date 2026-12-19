@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/health", "destination": "/api/index.js" },
+    { "source": "/Testing", "destination": "/testing/index.html" },
+    { "source": "/Testing/", "destination": "/testing/index.html" },
+    { "source": "/testing", "destination": "/testing/index.html" },
+    { "source": "/testing/", "destination": "/testing/index.html" },
+    { "source": "/Testing/(.*)", "destination": "/testing/$1" },
+    { "source": "/", "destination": "/api/index.js" }
+  ]
+}
