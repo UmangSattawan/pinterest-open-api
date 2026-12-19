@@ -117,6 +117,12 @@ Open:
 - Deployment-specific folders (`.vercel`, `node_modules`, `.env*`) are excluded via `.gitignore`.
 - Media downloads via `/api/download` are strictly restricted to `*.pinimg.com`.
 
+## Support
+
+If this project helped you, you can support it via UPI:
+
+- **FamApp / UPI:** `notumang@fam`
+
 ## License
 
-MIT
+Released under the [MIT License](./LICENSE).

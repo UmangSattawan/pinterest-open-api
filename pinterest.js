@@ -25,20 +25,33 @@ export const FEED_CATEGORIES = {
   cars: { label: "Cars", query: "supercar night photography" },
 };
 
-function toDirectMp4(hlsUrl) {
-  if (!hlsUrl || typeof hlsUrl !== "string") return null;
-  if (hlsUrl.endsWith(".mp4")) return hlsUrl;
+function getVideoCandidates(hlsUrl) {
+  if (!hlsUrl || typeof hlsUrl !== "string") return [];
+  if (hlsUrl.endsWith(".mp4")) return [hlsUrl];
+
+  const candidates = [];
   if (hlsUrl.includes("/videos/iht/hls/") && hlsUrl.endsWith(".m3u8")) {
-    return hlsUrl
-      .replace("/videos/iht/hls/", "/videos/iht/expMp4/")
-      .replace(/\.m3u8$/, "_720w.mp4");
+    const base = hlsUrl.replace("/videos/iht/hls/", "/videos/iht/expMp4/").replace(/\.m3u8$/, "");
+    candidates.push(
+      `${base}_720w.mp4`,
+      `${base}_t4.mp4`,
+      `${base}_t1.mp4`,
+      hlsUrl.replace("/videos/iht/hls/", "/videos/iht/720p/").replace(/\.m3u8$/, ".mp4")
+    );
+  } else if (hlsUrl.includes("/videos/mc/hls/") && hlsUrl.endsWith(".m3u8")) {
+    candidates.push(
+      hlsUrl.replace("/videos/mc/hls/", "/videos/mc/720p/").replace(/\.m3u8$/, ".mp4"),
+      hlsUrl.replace("/videos/mc/hls/", "/videos/mc/expMp4/").replace(/\.m3u8$/, "_720w.mp4"),
+      hlsUrl.replace("/videos/mc/hls/", "/videos/mc/expMp4/").replace(/\.m3u8$/, "_t4.mp4")
+    );
+  } else {
+    candidates.push(hlsUrl);
   }
-  if (hlsUrl.includes("/videos/mc/hls/") && hlsUrl.endsWith(".m3u8")) {
-    return hlsUrl
-      .replace("/videos/mc/hls/", "/videos/mc/720p/")
-      .replace(/\.m3u8$/, ".mp4");
-  }
-  return hlsUrl;
+  return candidates;
+}
+
+function toDirectMp4(hlsUrl) {
+  return getVideoCandidates(hlsUrl)[0] || null;
 }
 
 function safeStr(val) {
@@ -62,7 +75,8 @@ function formatPin(pin) {
     null;
 
   const rawVideoUrl = video?.url || null;
-  const mp4Url = toDirectMp4(rawVideoUrl);
+  const videoCandidates = getVideoCandidates(rawVideoUrl);
+  const mp4Url = videoCandidates[0] || null;
   const hlsUrl = rawVideoUrl && rawVideoUrl.endsWith(".m3u8") ? rawVideoUrl : null;
 
   const origUrl = orig.url || null;
@@ -98,6 +112,7 @@ function formatPin(pin) {
     width,
     height,
     video: mp4Url,
+    videoCandidates,
     hls: hlsUrl,
     dominantColor: pin.dominant_color || null,
     tags,

@@ -485,7 +485,15 @@ function stopModalVideo() {
 }
 
 function attachVideoPlayer(video, pin) {
-  const mp4Url = pin.video && pin.video.endsWith(".mp4") ? pin.video : null;
+  const candidates = [];
+  if (Array.isArray(pin.videoCandidates)) {
+    for (const u of pin.videoCandidates) {
+      if (u && u.endsWith(".mp4") && !candidates.includes(u)) candidates.push(u);
+    }
+  }
+  if (pin.video && pin.video.endsWith(".mp4") && !candidates.includes(pin.video)) {
+    candidates.push(pin.video);
+  }
   const hlsUrl = pin.hls || (pin.video && pin.video.endsWith(".m3u8") ? pin.video : null);
 
   const fallbackToPoster = () => {
@@ -525,15 +533,19 @@ function attachVideoPlayer(video, pin) {
     fallbackToPoster();
   };
 
-  // Prefer direct 720p MP4 first (most reliable across Android/iOS/Desktop)
-  if (mp4Url) {
-    video.src = mp4Url;
-    video.addEventListener("error", tryHls, { once: true });
+  let idx = 0;
+  const tryNextMp4 = () => {
+    if (idx >= candidates.length) {
+      tryHls();
+      return;
+    }
+    const url = candidates[idx++];
+    video.src = url;
+    video.addEventListener("error", tryNextMp4, { once: true });
     video.play().catch(() => {});
-    return;
-  }
+  };
 
-  tryHls();
+  tryNextMp4();
 }
 
 let relatedCols = null;
